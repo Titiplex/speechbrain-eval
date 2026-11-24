@@ -120,27 +120,27 @@
       {
         "line": 0,
         "role": "training",
-        "explanation": "Un raccord fluide préserve le rythme et le timbre de la phrase."
+        "explanation": "Dans cet exemple, une version contient des pauses ajoutées autour du nom. Écoutez leur effet sur le rythme de la phrase."
       },
       {
         "line": 1,
         "role": "training",
-        "explanation": "Écoutez la rupture de rythme autour du nom."
+        "explanation": "Dans cet exemple, une version contient des pauses ajoutées autour du nom. Écoutez leur effet sur le rythme de la phrase."
       },
       {
         "line": 2,
         "role": "training",
-        "explanation": "Écoutez la rupture de timbre."
+        "explanation": "Dans cet exemple, une version contient des pauses ajoutées autour du nom. Écoutez leur effet sur le rythme de la phrase."
       },
       {
         "line": 3,
         "role": "training",
-        "explanation": "Un raccord peut être audible sans rendre le nom incompréhensible."
+        "explanation": "Dans cet exemple, une version contient des pauses ajoutées autour du nom. Écoutez leur effet sur le rythme de la phrase."
       },
       {
         "line": 4,
         "role": "training",
-        "explanation": "Un pseudonyme inhabituel peut être intégré naturellement."
+        "explanation": "Dans cet exemple, une version contient des pauses ajoutées autour du nom. Écoutez leur effet sur le rythme de la phrase."
       }
     ]
   },
@@ -162,38 +162,47 @@
         "line": 0
       },
       {
-        "line": 5,
+        "line": 1
+      },
+      {
+        "line": 8,
         "role": "control",
         "control": "attention",
         "expected": "sys1"
       },
       {
-        "line": 1
-      },
-      {
         "line": 2
-      },
-      {
-        "line": 6,
-        "role": "control",
-        "control": "gold",
-        "expected": "sys1"
       },
       {
         "line": 3
       },
       {
-        "line": 0,
-        "role": "repeat",
-        "repeat_of": 0
+        "line": 4
       },
       {
-        "line": 4
+        "line": 9,
+        "role": "control",
+        "control": "gold",
+        "expected": "sys1"
+      },
+      {
+        "line": 5
       },
       {
         "line": 1,
         "role": "repeat",
-        "repeat_of": 2
+        "repeat_of": 1
+      },
+      {
+        "line": 6
+      },
+      {
+        "line": 7
+      },
+      {
+        "line": 3,
+        "role": "repeat",
+        "repeat_of": 4
       }
     ]
   },
@@ -214,27 +223,27 @@
       {
         "line": 0,
         "role": "training",
-        "explanation": "Un raccord fluide préserve le rythme et le timbre de la phrase."
+        "explanation": "Dans cet exemple, une version contient des pauses ajoutées autour du nom. Écoutez leur effet sur le rythme de la phrase."
       },
       {
         "line": 1,
         "role": "training",
-        "explanation": "Écoutez la rupture de rythme autour du nom."
+        "explanation": "Dans cet exemple, une version contient des pauses ajoutées autour du nom. Écoutez leur effet sur le rythme de la phrase."
       },
       {
         "line": 2,
         "role": "training",
-        "explanation": "Écoutez la rupture de timbre."
+        "explanation": "Dans cet exemple, une version contient des pauses ajoutées autour du nom. Écoutez leur effet sur le rythme de la phrase."
       },
       {
         "line": 3,
         "role": "training",
-        "explanation": "Un raccord peut être audible sans rendre le nom incompréhensible."
+        "explanation": "Dans cet exemple, une version contient des pauses ajoutées autour du nom. Écoutez leur effet sur le rythme de la phrase."
       },
       {
         "line": 4,
         "role": "training",
-        "explanation": "Un pseudonyme inhabituel peut être intégré naturellement."
+        "explanation": "Dans cet exemple, une version contient des pauses ajoutées autour du nom. Écoutez leur effet sur le rythme de la phrase."
       }
     ]
   },
@@ -256,7 +265,10 @@
         "line": 0
       },
       {
-        "line": 5,
+        "line": 1
+      },
+      {
+        "line": 8,
         "role": "control",
         "control": "attention",
         "expected": {
@@ -265,13 +277,16 @@
         }
       },
       {
-        "line": 1
-      },
-      {
         "line": 2
       },
       {
-        "line": 6,
+        "line": 3
+      },
+      {
+        "line": 4
+      },
+      {
+        "line": 9,
         "role": "control",
         "control": "gold",
         "expected": {
@@ -279,20 +294,23 @@
         }
       },
       {
-        "line": 3
-      },
-      {
-        "line": 0,
-        "role": "repeat",
-        "repeat_of": 0
-      },
-      {
-        "line": 4
+        "line": 5
       },
       {
         "line": 1,
         "role": "repeat",
-        "repeat_of": 2
+        "repeat_of": 1
+      },
+      {
+        "line": 6
+      },
+      {
+        "line": 7
+      },
+      {
+        "line": 3,
+        "role": "repeat",
+        "repeat_of": 4
       }
     ]
   },
@@ -313,27 +331,27 @@
       {
         "line": 0,
         "role": "training",
-        "explanation": "Un raccord fluide préserve le rythme et le timbre de la phrase."
+        "explanation": "X reprend exactement A ou B. Les pauses autour du nom peuvent servir de repère pour retrouver la version identique."
       },
       {
         "line": 1,
         "role": "training",
-        "explanation": "Écoutez la rupture de rythme autour du nom."
+        "explanation": "X reprend exactement A ou B. Les pauses autour du nom peuvent servir de repère pour retrouver la version identique."
       },
       {
         "line": 2,
         "role": "training",
-        "explanation": "Écoutez la rupture de timbre."
+        "explanation": "X reprend exactement A ou B. Les pauses autour du nom peuvent servir de repère pour retrouver la version identique."
       },
       {
         "line": 3,
         "role": "training",
-        "explanation": "Un raccord peut être audible sans rendre le nom incompréhensible."
+        "explanation": "X reprend exactement A ou B. Les pauses autour du nom peuvent servir de repère pour retrouver la version identique."
       },
       {
         "line": 4,
         "role": "training",
-        "explanation": "Un pseudonyme inhabituel peut être intégré naturellement."
+        "explanation": "X reprend exactement A ou B. Les pauses autour du nom peuvent servir de repère pour retrouver la version identique."
       }
     ]
   },
@@ -355,38 +373,47 @@
         "line": 0
       },
       {
-        "line": 5,
+        "line": 1
+      },
+      {
+        "line": 8,
         "role": "control",
         "control": "easy",
         "expected": "target"
-      },
-      {
-        "line": 1
       },
       {
         "line": 2
       },
       {
-        "line": 6,
-        "role": "control",
-        "control": "easy",
-        "expected": "target"
-      },
-      {
         "line": 3
-      },
-      {
-        "line": 0,
-        "role": "repeat",
-        "repeat_of": 0
       },
       {
         "line": 4
       },
       {
+        "line": 9,
+        "role": "control",
+        "control": "easy",
+        "expected": "target"
+      },
+      {
+        "line": 5
+      },
+      {
         "line": 1,
         "role": "repeat",
-        "repeat_of": 2
+        "repeat_of": 1
+      },
+      {
+        "line": 6
+      },
+      {
+        "line": 7
+      },
+      {
+        "line": 3,
+        "role": "repeat",
+        "repeat_of": 4
       }
     ]
   },

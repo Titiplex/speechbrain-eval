@@ -277,7 +277,7 @@
     "evaluation_ab": {
       "type": "test",
       "template": "ab_experience.tpl",
-      "nb_steps": 9,
+      "nb_steps": 12,
       "nb_step_intro": 0,
       "next": "formation_mos",
       "variables": {
@@ -305,7 +305,7 @@
     "evaluation_mos": {
       "type": "test",
       "template": "mos_experience.tpl",
-      "nb_steps": 9,
+      "nb_steps": 12,
       "nb_step_intro": 0,
       "next": "formation_abx",
       "variables": {
@@ -333,7 +333,7 @@
     "evaluation_abx": {
       "type": "test",
       "template": "abx_experience.tpl",
-      "nb_steps": 9,
+      "nb_steps": 12,
       "nb_step_intro": 0,
       "next": "fin_du_test",
       "variables": {

@@ -1,8 +1,11 @@
 sound
-files/abx/item_1_sys1.wav
-files/abx/item_2_sys1.wav
-files/abx/item_3_sys1.wav
-files/abx/item_4_sys1.wav
-files/abx/item_5_sys1.wav
+files/xtts/speaker_1/QRBC_FRE_FR_20100305_192000_FINTER_TELSONNE_POD_1332.664_1336.659.wav
+files/xtts/speaker_1/QRBC_FRE_FR_20100306_1300_FRANCE2_NEWS_287.743_299.857.wav
+files/xtts/speaker_1/QRBC_FRE_FR_20100306_1300_FRANCE2_NEWS_783.739_785.569.wav
+files/xtts/speaker_1/QRBC_FRE_FR_20100308_1945_ARTE_NEWS_96.848_99.764.wav
+files/xtts/speaker_1/QRBC_FRE_FR_20100310_2000_TF1_NEWS_80.927_91.730.wav
+files/xtts/speaker_1/QRBC_FRE_FR_20100322_070000_FCULT_NEWS7H_POD_1040.966_1045.711.wav
+files/xtts/speaker_1/QRBC_FRE_FR_20100322_070000_FCULT_NEWS7H_POD_1059.840_1063.961.wav
+files/xtts/speaker_1/QRBC_FRE_FR_20100322_070000_FCULT_NEWS7H_POD_914.532_922.469.wav
 files/controls/abx_attention_sys1.wav
 files/controls/abx_gold_sys1.wav
