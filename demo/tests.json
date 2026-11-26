@@ -4,11 +4,11 @@
     "systems": [
       {
         "name": "sys1",
-        "data": "system10.csv"
+        "data": "training_sys1.csv"
       },
       {
         "name": "sys2",
-        "data": "system20.csv"
+        "data": "training_sys2.csv"
       }
     ]
   },
@@ -17,11 +17,11 @@
     "systems": [
       {
         "name": "sys1",
-        "data": "system10.csv"
+        "data": "training_sys1.csv"
       },
       {
         "name": "sys2",
-        "data": "system20.csv"
+        "data": "training_sys2.csv"
       }
     ]
   },
@@ -30,11 +30,11 @@
     "systems": [
       {
         "name": "sys1",
-        "data": "system10.csv"
+        "data": "training_sys1.csv"
       },
       {
         "name": "sys2",
-        "data": "system20.csv"
+        "data": "training_sys2.csv"
       }
     ]
   },
@@ -458,18 +458,147 @@
         "role": "control",
         "control": "headphone",
         "expected": "sys1"
+      }
+    ]
+  },
+  "campagne_confort": {
+    "system_all_aligned": true,
+    "rotate_items": 8,
+    "item_offset": 0,
+    "systems": [
+      {
+        "name": "sys1",
+        "data": "evaluation_sys1.csv"
       },
       {
-        "line": 4,
-        "role": "control",
-        "control": "headphone",
-        "expected": "sys1"
+        "name": "sys2",
+        "data": "evaluation_sys2.csv"
+      }
+    ],
+    "schedule": [
+      {
+        "line": 0,
+        "response": "ab",
+        "dimension": "comfort",
+        "question": "Quel extrait est le plus agréable à écouter ?",
+        "corpus": "xtts"
       },
       {
-        "line": 5,
-        "role": "control",
-        "control": "headphone",
-        "expected": "sys1"
+        "line": 1,
+        "response": "ab",
+        "dimension": "comfort",
+        "question": "Quel extrait est le plus agréable à écouter ?",
+        "corpus": "xtts"
+      },
+      {
+        "line": 2,
+        "response": "ab",
+        "dimension": "comfort",
+        "question": "Quel extrait est le plus agréable à écouter ?",
+        "corpus": "xtts"
+      },
+      {
+        "line": 3,
+        "response": "ab",
+        "dimension": "comfort",
+        "question": "Quel extrait est le plus agréable à écouter ?",
+        "corpus": "xtts"
+      }
+    ]
+  },
+  "campagne_intelligibilite": {
+    "system_all_aligned": true,
+    "rotate_items": 8,
+    "item_offset": 4,
+    "systems": [
+      {
+        "name": "sys1",
+        "data": "evaluation_sys1.csv"
+      },
+      {
+        "name": "sys2",
+        "data": "evaluation_sys2.csv"
+      }
+    ],
+    "schedule": [
+      {
+        "line": 0,
+        "response": "transcription",
+        "dimension": "intelligibility",
+        "question": "Qu’avez-vous compris de la phrase, y compris le nom si vous en entendez un ?",
+        "corpus": "xtts"
+      },
+      {
+        "line": 1,
+        "response": "ab",
+        "dimension": "intelligibility",
+        "question": "Dans quel extrait les mots sont-ils les plus faciles à comprendre ?",
+        "corpus": "xtts"
+      },
+      {
+        "line": 2,
+        "response": "rating",
+        "dimension": "intelligibility",
+        "question": "Dans cet extrait, à quel point les mots sont-ils faciles à comprendre ?",
+        "corpus": "xtts",
+        "target_offset": 1
+      },
+      {
+        "line": 3,
+        "response": "ab",
+        "dimension": "intelligibility",
+        "question": "Dans quel extrait les mots sont-ils les plus faciles à comprendre ?",
+        "corpus": "xtts"
+      }
+    ]
+  },
+  "campagne_fidelite": {
+    "system_all_aligned": true,
+    "rotate_items": 8,
+    "item_offset": 0,
+    "systems": [
+      {
+        "name": "sys1",
+        "data": "evaluation_sys1.csv"
+      },
+      {
+        "name": "sys2",
+        "data": "evaluation_sys2.csv"
+      },
+      {
+        "name": "reference",
+        "data": "fidelite_reference.csv"
+      }
+    ],
+    "schedule": [
+      {
+        "line": 0,
+        "response": "ab",
+        "dimension": "background",
+        "question": "Dans quel extrait le fond sonore autour du mot remplacé est-il le plus proche de la référence ?",
+        "corpus": "experience",
+        "allow_unjudgeable": true
+      },
+      {
+        "line": 1,
+        "response": "ab",
+        "dimension": "prosody",
+        "question": "Dans quel extrait la mélodie et le rythme de la voix restent-ils les plus proches de la référence ?",
+        "corpus": "experience"
+      },
+      {
+        "line": 2,
+        "response": "ab",
+        "dimension": "voice",
+        "question": "Dans quel extrait le timbre et le niveau de la voix restent-ils les plus proches de la référence ?",
+        "corpus": "experience"
+      },
+      {
+        "line": 3,
+        "response": "ab",
+        "dimension": "overall",
+        "question": "Quel extrait conserve le mieux le rendu sonore général de la référence ?",
+        "corpus": "experience"
       }
     ]
   }

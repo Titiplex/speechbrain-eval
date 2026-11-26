@@ -90,6 +90,8 @@ class Test():
         self.name = name
         self.schedule = config.get("schedule")
         self.protocol_kind = config.get("protocol_kind", "ab")
+        self.rotate_items = config.get("rotate_items", 0)
+        self.item_offset = config.get("item_offset", 0)
         self.systems = {}
         self.transactions = {}
         self.time_out_seconds = 3600
@@ -122,7 +124,15 @@ class Test():
         if self.schedule is not None:
             if not system_all_aligned or not self.schedule:
                 raise MalformationError("A schedule requires aligned systems and at least one trial")
+            if self.rotate_items and (not isinstance(self.rotate_items, int)
+                                      or self.rotate_items < len(self.schedule)
+                                      or any(self.rotate_items > len(system.system_samples)
+                                             for system, _ in self.systems.values())
+                                      or any("repeat_of" in trial for trial in self.schedule)):
+                raise MalformationError("Invalid item rotation")
             for index, trial in enumerate(self.schedule):
+                if trial.get("response") in ("transcription", "rating") and not self.rotate_items:
+                    raise MalformationError("Monadic campaign trials require item rotation")
                 if not isinstance(trial.get("line"), int) or trial["line"] < 0 or any(trial["line"] >= len(system.system_samples) for system, _ in self.systems.values()):
                     raise MalformationError("Scheduled line outside the system CSV")
                 original = trial.get("repeat_of")
@@ -286,10 +296,11 @@ class Test():
 
             self.create_transaction(user)
 
-            for system_name in self.systems.keys():
-                self.get_syssample_for_step(choice_for_systems,system_name,user)
-
-            scheduled(self, user, choice_for_systems)
+            if self.schedule is None:
+                for system_name in self.systems:
+                    self.get_syssample_for_step(choice_for_systems, system_name, user)
+            else:
+                scheduled(self, user, choice_for_systems)
 
             for system_name in choice_for_systems.keys():
                 (system,aligned_with) = self.systems[system_name]

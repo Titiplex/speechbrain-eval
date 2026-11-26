@@ -28,65 +28,29 @@
           "subdescription": "Statistiques des évaluations perceptives."
         },
         "reports": {
-          "integration": {
-            "title": "Qualité de l’intégration",
-            "template": "results.tpl",
+          "campagne": {
+            "title": "Campagne perceptive",
+            "template": "campaign.tpl",
             "sources": {
-              "sys1": {
-                "table": "TestSample_evaluation_mos",
-                "column": "MOS_score_sys1",
-                "compare": [
-                  "MOS_score_sys1",
-                  "MOS_score_sys2"
-                ]
+              "Confort d’écoute": {
+                "type": "campaign",
+                "table": "TestSample_campagne_confort"
               },
-              "sys2": {
-                "table": "TestSample_evaluation_mos",
-                "column": "MOS_score_sys2"
+              "Intelligibilité": {
+                "type": "campaign",
+                "table": "TestSample_campagne_intelligibilite"
+              },
+              "Fidélité à l’original": {
+                "type": "campaign",
+                "table": "TestSample_campagne_fidelite"
               }
             }
           },
           "controles": {
-            "title": "Contrôles d’attention",
-            "description": "Réponses aux consignes, séparées des résultats principaux.",
+            "title": "Vérification du casque",
             "template": "controls.tpl",
             "sources": {
-              "Compréhension": {
-                "type": "control",
-                "table": "Form_comprehension",
-                "exclude_intro": false,
-                "expected": {
-                  "criterion": "raccord"
-                }
-              },
-              "AB": {
-                "type": "control",
-                "table": "TestSample_evaluation_ab",
-                "exclude_intro": false,
-                "expected": {
-                  "protocol_correct": "1"
-                },
-                "role": "control"
-              },
-              "MOS": {
-                "type": "control",
-                "table": "TestSample_evaluation_mos",
-                "exclude_intro": false,
-                "expected": {
-                  "protocol_correct": "1"
-                },
-                "role": "control"
-              },
-              "ABX": {
-                "type": "control",
-                "table": "TestSample_evaluation_abx",
-                "exclude_intro": false,
-                "expected": {
-                  "protocol_correct": "1"
-                },
-                "role": "control"
-              },
-              "Casque (optionnel)": {
+              "Casque": {
                 "type": "control",
                 "table": "TestSample_headphones",
                 "exclude_intro": false,
@@ -96,62 +60,13 @@
               }
             }
           },
-          "preferences": {
-            "title": "Préférences A/B",
-            "template": "categories.tpl",
-            "sources": {
-              "Résultats": {
-                "type": "ab",
-                "table": "TestSample_evaluation_ab"
-              }
-            }
-          },
-          "identification": {
-            "title": "Identification ABX",
-            "template": "categories.tpl",
-            "sources": {
-              "Résultats": {
-                "type": "abx",
-                "table": "TestSample_evaluation_abx"
-              }
-            }
-          },
-          "qualite": {
-            "title": "Stabilité et positions",
-            "template": "quality.tpl",
-            "sources": {
-              "AB": {
-                "type": "quality",
-                "protocol": "ab",
-                "table": "TestSample_evaluation_ab",
-                "exclude_intro": false
-              },
-              "MOS": {
-                "type": "quality",
-                "protocol": "mos",
-                "table": "TestSample_evaluation_mos",
-                "exclude_intro": false
-              },
-              "ABX": {
-                "type": "quality",
-                "protocol": "abx",
-                "table": "TestSample_evaluation_abx",
-                "exclude_intro": false
-              }
-            }
-          },
           "conditions": {
-            "title": "Conditions et compréhension",
+            "title": "Conditions d’écoute",
             "template": "profile.tpl",
             "sources": {
-              "listening_conditions": {
+              "Conditions": {
                 "type": "profile",
                 "table": "Form_listening_conditions",
-                "exclude_intro": false
-              },
-              "comprehension": {
-                "type": "profile",
-                "table": "Form_comprehension",
                 "exclude_intro": false
               }
             }
@@ -345,12 +260,72 @@
     "headphones": {
       "type": "test",
       "template": "headphones.tpl",
-      "nb_steps": 6,
+      "nb_steps": 4,
       "nb_step_intro": 0,
-      "next": "comprehension",
+      "next": "consigne_confort",
       "variables": {
         "subtitle": "Vérification du casque",
         "question": "Quel extrait est le moins fort ?"
+      }
+    },
+    "consigne_confort": {
+      "type": "page:user",
+      "template": "campaign_transition.tpl",
+      "next": "campagne_confort",
+      "variables": {
+        "subtitle": "Confort d’écoute",
+        "progress_label": "Exercice 1 sur 3",
+        "instructions": "Comparez le confort général des deux extraits. Choisissez celui que vous trouvez le plus agréable à écouter."
+      }
+    },
+    "campagne_confort": {
+      "type": "test",
+      "template": "campaign_trial.tpl",
+      "next": "consigne_intelligibilite",
+      "nb_steps": 4,
+      "nb_step_intro": 0,
+      "variables": {
+        "subtitle": "Confort d’écoute"
+      }
+    },
+    "consigne_intelligibilite": {
+      "type": "page:user",
+      "template": "campaign_transition.tpl",
+      "next": "campagne_intelligibilite",
+      "variables": {
+        "subtitle": "Intelligibilité",
+        "progress_label": "Exercice 2 sur 3",
+        "instructions": "Jugez la facilité avec laquelle vous comprenez la parole. À la première question, vous écouterez un seul extrait une seule fois et écrirez ce que vous avez compris."
+      }
+    },
+    "campagne_intelligibilite": {
+      "type": "test",
+      "template": "campaign_trial.tpl",
+      "next": "consigne_fidelite",
+      "nb_steps": 4,
+      "nb_step_intro": 0,
+      "variables": {
+        "subtitle": "Intelligibilité"
+      }
+    },
+    "consigne_fidelite": {
+      "type": "page:user",
+      "template": "campaign_transition.tpl",
+      "next": "campagne_fidelite",
+      "variables": {
+        "subtitle": "Fidélité à l’original",
+        "progress_label": "Exercice 3 sur 3",
+        "instructions": "Écoutez d’abord la référence, puis comparez A et B. Le nom a été remplacé. Concentrez-vous sur l’aspect indiqué à chaque question."
+      }
+    },
+    "campagne_fidelite": {
+      "type": "test",
+      "template": "campaign_trial.tpl",
+      "next": "fin_du_test",
+      "nb_steps": 4,
+      "nb_step_intro": 0,
+      "variables": {
+        "subtitle": "Fidélité à l’original"
       }
     }
   }

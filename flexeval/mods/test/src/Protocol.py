@@ -1,6 +1,7 @@
 """Optional ordered trials, using native transactions and TestSample tables."""
 import json
 import random
+from hashlib import sha256
 from flexeval.database import db
 
 
@@ -9,12 +10,19 @@ def scheduled(test, user, choices):
         return
     index = test.nb_steps_complete_by(user)
     spec = test.schedule[index]
-    line = spec['line']
+    if test.rotate_items:
+        group = int.from_bytes(sha256(user.pseudo.encode()).digest()[:4], 'big')
+        line = (spec['line'] + group + test.item_offset) % test.rotate_items
+        spec = dict(spec, line=line)
+    else:
+        line = spec['line']
     for name, (system, _) in test.systems.items():
         choices[name] = system.system_samples[line]
     order = list(choices)
     random.shuffle(order)
     target = random.choice(order)
+    if spec.get('response') in ('transcription', 'rating'):
+        target = ('sys1', 'sys2')[(group // test.rotate_items + spec.get('target_offset', 0)) % 2]
     if 'repeat_of' in spec:
         original = test.testSampleModel.query.filter_by(
             user_pseudo=user.pseudo, protocol_step=str(spec['repeat_of'])).one()
@@ -60,6 +68,10 @@ def record(test, user, response, intro):
                   protocol_repeat_of=str(meta.get('repeat_of', '')),
                   protocol_order=json.dumps(meta['order']), protocol_target=meta['target'],
                   protocol_correct=correct, protocol_control=meta.get('control', ''))
+    if 'response' in meta:
+        values.update(protocol_response=meta['response'],
+                      protocol_dimension=meta['dimension'],
+                      protocol_corpus=meta['corpus'])
     for column, value in values.items():
         test.testSampleModel.addColumn(column, db.String)
         response.update(commit=False, **{column: value})

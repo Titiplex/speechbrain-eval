@@ -6,12 +6,15 @@ from flexeval.database import db
 
 from .src.statistics import numeric_summary, control_summary
 from .src.analysis import numeric, categorical, quality, paired
+from .src.campaign import campaign_summary
 
 
 def summarize_source(source):
     kind = source.get("type", "numeric")
     empty = {"participants": {}} if kind in ("control", "quality", "profile") else numeric([] , "") if kind == "numeric" else categorical([], kind)
     if source["table"] not in inspect(db.engine).get_table_names():
+        if kind == "campaign":
+            empty = campaign_summary([])
         return dict(empty, message="Aucune réponse enregistrée pour ce test.")
     table = Table(source["table"], MetaData(), autoload_with=db.engine)
     query = db.session.query(table)
@@ -20,6 +23,8 @@ def summarize_source(source):
     rows = [dict(zip(table.c.keys(), row)) for row in query.all()]
     if source.get("role"):
         rows = [row for row in rows if row.get("protocol_role") == source["role"]]
+    if kind == "campaign":
+        return campaign_summary(rows)
     if kind == "profile":
         return {"participants": {row["user_pseudo"]: row for row in rows}}
     if kind == "control":

@@ -9,6 +9,7 @@ from flexeval.database import db,commit_all
 
 from .src import TestManager
 from .src.Protocol import presentation, record
+from .src.Campaign import validate_answer, visible_systems
 
 class TestsAlternateError(Exception):
     pass
@@ -76,6 +77,20 @@ with StageModule(__name__) as sm:
                 steps = steps + 1 - nb_step_intro
 
             meta = test.get_in_transaction(user, "protocol") or {}
+            if "response" in meta:
+                names = visible_systems(meta)
+                labels = ["Extrait"] if len(names) == 1 else ["Extrait A", "Extrait B"]
+                audio = [(name, label, *syssamples_for_this_step[name].get(num=0))
+                         for name, label in zip(names, labels)]
+                if "reference" in syssamples_for_this_step:
+                    audio.insert(0, ("reference", "Enregistrement de référence",
+                                     *syssamples_for_this_step["reference"].get(num=0)))
+                return sm.render_template(
+                    template=stage.template, step=steps, max_steps=max_steps,
+                    trial=meta, audio=audio,
+                    trial_token=syssamples_for_this_step[names[0]].ID,
+                    missing_audio=any(mime != "audio" for _, _, _, mime in audio),
+                )
             missing = [getattr(sample._systemsample, sample._system.cols_name[0]) for sample in syssamples_for_this_step.values()
                        if test.schedule is not None and sample.get(num=0)[1] != "audio"]
             return sm.render_template(template=stage.template,max_steps=max_steps,step=steps,intro_step=intro_step,syssamples=get_syssamples,field_name=save_field_name,
@@ -101,6 +116,29 @@ with StageModule(__name__) as sm:
             intro_step = True
 
         if test.has_transaction(user):
+            meta = test.get_in_transaction(user, "protocol") or {}
+            if "response" in meta:
+                names = visible_systems(meta)
+                samples = test.get_in_transaction(user, "choice_for_systems")
+                value = request.form.get("answer", "").strip()
+                if request.form.get("trial_token") != samples[names[0]].ID or not validate_answer(meta, value):
+                    return "Réponse ou question invalide. Rechargez la page.", 400
+                shown = names + (["reference"] if "reference" in samples else [])
+                response = test.testSampleModel.create(
+                    user_pseudo=user.pseudo, intro=False, commit=False,
+                    **{name: test.get_in_transaction(user, samples[name].ID)[1] for name in shown},
+                )
+                column = {
+                    "ab": "ChoiceBetween_sys1_sys2",
+                    "rating": "MOS_score_" + names[0],
+                    "transcription": "transcription",
+                }[meta["response"]]
+                test.testSampleModel.addColumn(column, db.String)
+                response.update(commit=False, **{column: value})
+                record(test, user, response, False)
+                commit_all()
+                test.delete_transaction(user)
+                return redirect(stage.local_url)
             resp = test.testSampleModel.create(user_pseudo=user.pseudo,intro=intro_step,commit=False)
             try:
                 for field_type, field_list in [("string",request.form), ("file",request.files)]:
