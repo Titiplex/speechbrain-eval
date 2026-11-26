@@ -2,7 +2,7 @@
   "gdpr_compliance": "relax",
   "entrypoint": "accueil",
   "variables": {
-    "title": "Speechbrain",
+    "title": "SpeechPrivacy",
     "authors": "Cédric Fayet, Titiplex"
   },
   "admin": {
