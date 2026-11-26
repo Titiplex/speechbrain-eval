@@ -260,7 +260,7 @@
     "headphones": {
       "type": "test",
       "template": "headphones.tpl",
-      "nb_steps": 4,
+      "nb_steps": 1,
       "nb_step_intro": 0,
       "next": "consigne_confort",
       "variables": {

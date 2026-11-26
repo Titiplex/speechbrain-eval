@@ -440,24 +440,6 @@
         "role": "control",
         "control": "headphone",
         "expected": "sys1"
-      },
-      {
-        "line": 1,
-        "role": "control",
-        "control": "headphone",
-        "expected": "sys1"
-      },
-      {
-        "line": 2,
-        "role": "control",
-        "control": "headphone",
-        "expected": "sys1"
-      },
-      {
-        "line": 3,
-        "role": "control",
-        "control": "headphone",
-        "expected": "sys1"
       }
     ]
   },
