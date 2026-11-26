@@ -57,6 +57,30 @@
                 "expected": {
                   "protocol_correct": "1"
                 }
+              },
+              "Confort d’écoute": {
+                "type": "control",
+                "table": "TestSample_controle_campagne_confort",
+                "role": "control",
+                "expected": {
+                  "protocol_correct": "1"
+                }
+              },
+              "Intelligibilité": {
+                "type": "control",
+                "table": "TestSample_controle_campagne_intelligibilite",
+                "role": "control",
+                "expected": {
+                  "protocol_correct": "1"
+                }
+              },
+              "Fidélité à l’original": {
+                "type": "control",
+                "table": "TestSample_controle_campagne_fidelite",
+                "role": "control",
+                "expected": {
+                  "ChoiceBetween_sys1_sys2": "sys1"
+                }
               }
             }
           },
@@ -271,18 +295,18 @@
     "consigne_confort": {
       "type": "page:user",
       "template": "campaign_transition.tpl",
-      "next": "campagne_confort",
+      "next": "formation_campagne_confort",
       "variables": {
         "subtitle": "Confort d’écoute",
         "progress_label": "Exercice 1 sur 3",
-        "instructions": "Comparez le confort général des deux extraits. Choisissez celui que vous trouvez le plus agréable à écouter."
+        "instructions": "Comparez le confort général des deux extraits. Choisissez celui que vous trouvez le plus agréable à écouter. Un essai d’entraînement précède les quatre questions."
       }
     },
     "campagne_confort": {
       "type": "test",
       "template": "campaign_trial.tpl",
-      "next": "consigne_intelligibilite",
-      "nb_steps": 4,
+      "next": "controle_campagne_confort",
+      "nb_steps": 3,
       "nb_step_intro": 0,
       "variables": {
         "subtitle": "Confort d’écoute"
@@ -291,18 +315,18 @@
     "consigne_intelligibilite": {
       "type": "page:user",
       "template": "campaign_transition.tpl",
-      "next": "campagne_intelligibilite",
+      "next": "formation_campagne_intelligibilite",
       "variables": {
         "subtitle": "Intelligibilité",
         "progress_label": "Exercice 2 sur 3",
-        "instructions": "Jugez la facilité avec laquelle vous comprenez la parole. À la première question, vous écouterez un seul extrait une seule fois et écrirez ce que vous avez compris."
+        "instructions": "Jugez la facilité de compréhension. Un exemple de notation précède les quatre questions. Pour la transcription, écoutez une seule fois et écrivez ce que vous avez compris."
       }
     },
     "campagne_intelligibilite": {
       "type": "test",
       "template": "campaign_trial.tpl",
-      "next": "consigne_fidelite",
-      "nb_steps": 4,
+      "next": "controle_campagne_intelligibilite",
+      "nb_steps": 3,
       "nb_step_intro": 0,
       "variables": {
         "subtitle": "Intelligibilité"
@@ -311,21 +335,105 @@
     "consigne_fidelite": {
       "type": "page:user",
       "template": "campaign_transition.tpl",
-      "next": "campagne_fidelite",
+      "next": "formation_campagne_fidelite",
       "variables": {
         "subtitle": "Fidélité à l’original",
         "progress_label": "Exercice 3 sur 3",
-        "instructions": "Écoutez d’abord la référence, puis comparez A et B. Le nom a été remplacé. Concentrez-vous sur l’aspect indiqué à chaque question."
+        "instructions": "Écoutez d’abord la référence, puis comparez A et B. Le nom a été remplacé. Concentrez-vous sur l’aspect indiqué à chaque question. Un essai d’entraînement précède les quatre questions."
       }
     },
     "campagne_fidelite": {
       "type": "test",
       "template": "campaign_trial.tpl",
-      "next": "fin_du_test",
-      "nb_steps": 4,
+      "next": "controle_campagne_fidelite",
+      "nb_steps": 3,
       "nb_step_intro": 0,
       "variables": {
         "subtitle": "Fidélité à l’original"
+      }
+    },
+    "controle_campagne_confort": {
+      "type": "test",
+      "next": "consigne_intelligibilite",
+      "nb_steps": 1,
+      "nb_step_intro": 0,
+      "template": "controle_ab.tpl",
+      "variables": {
+        "subtitle": "Vérification — confort d’écoute",
+        "question": "Écoutez les extraits et suivez la consigne parlée."
+      }
+    },
+    "controle_campagne_intelligibilite": {
+      "type": "test",
+      "next": "consigne_fidelite",
+      "nb_steps": 1,
+      "nb_step_intro": 0,
+      "template": "controle_mos.tpl",
+      "variables": {
+        "subtitle": "Vérification — intelligibilité",
+        "question": "Écoutez les extraits et suivez la consigne parlée.",
+        "label_1": "Très difficile",
+        "label_2": "Difficile",
+        "label_3": "Moyennement facile",
+        "label_4": "Facile",
+        "label_5": "Très facile"
+      }
+    },
+    "controle_campagne_fidelite": {
+      "type": "test",
+      "template": "campaign_trial.tpl",
+      "next": "fin_du_test",
+      "nb_steps": 1,
+      "nb_step_intro": 0,
+      "variables": {
+        "subtitle": "Vérification — fidélité à l’original"
+      }
+    },
+    "formation_campagne_confort": {
+      "type": "test",
+      "template": "ab.tpl",
+      "nb_steps": 1,
+      "nb_step_intro": 1,
+      "next": "campagne_confort",
+      "variables": {
+        "subtitle": "Entraînement — confort d’écoute",
+        "question": "Quel extrait est le plus agréable à écouter ?"
+      }
+    },
+    "formation_campagne_intelligibilite": {
+      "type": "test",
+      "template": "mos.tpl",
+      "nb_steps": 1,
+      "nb_step_intro": 1,
+      "next": "campagne_intelligibilite",
+      "variables": {
+        "subtitle": "Entraînement — intelligibilité",
+        "question": "À quel point les mots de chaque extrait sont-ils faciles à comprendre ?",
+        "label_1": "Très difficile",
+        "label_2": "Difficile",
+        "label_3": "Moyennement facile",
+        "label_4": "Facile",
+        "label_5": "Très facile"
+      }
+    },
+    "formation_campagne_fidelite": {
+      "type": "test",
+      "template": "campaign_trial.tpl",
+      "next": "retour_campagne_fidelite",
+      "nb_steps": 1,
+      "nb_step_intro": 0,
+      "variables": {
+        "subtitle": "Entraînement — fidélité à l’original"
+      }
+    },
+    "retour_campagne_fidelite": {
+      "type": "page:user",
+      "template": "campaign_transition.tpl",
+      "next": "campagne_fidelite",
+      "variables": {
+        "progress_label": "Fin de l’entraînement",
+        "subtitle": "Fidélité à l’original",
+        "instructions": "Une version reproduisait exactement la référence. Dans l’autre, des pauses autour du nom modifiaient le rythme. Écoutez ensuite l’aspect indiqué à chaque question."
       }
     }
   }

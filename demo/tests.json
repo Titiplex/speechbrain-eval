@@ -478,13 +478,6 @@
         "dimension": "comfort",
         "question": "Quel extrait est le plus agréable à écouter ?",
         "corpus": "xtts"
-      },
-      {
-        "line": 3,
-        "response": "ab",
-        "dimension": "comfort",
-        "question": "Quel extrait est le plus agréable à écouter ?",
-        "corpus": "xtts"
       }
     ]
   },
@@ -524,13 +517,6 @@
         "question": "Dans cet extrait, à quel point les mots sont-ils faciles à comprendre ?",
         "corpus": "xtts",
         "target_offset": 1
-      },
-      {
-        "line": 3,
-        "response": "ab",
-        "dimension": "intelligibility",
-        "question": "Dans quel extrait les mots sont-ils les plus faciles à comprendre ?",
-        "corpus": "xtts"
       }
     ]
   },
@@ -574,13 +560,152 @@
         "dimension": "voice",
         "question": "Dans quel extrait le timbre et le niveau de la voix restent-ils les plus proches de la référence ?",
         "corpus": "experience"
+      }
+    ]
+  },
+  "formation_campagne_confort": {
+    "system_all_aligned": true,
+    "protocol_kind": "ab",
+    "systems": [
+      {
+        "name": "sys1",
+        "data": "formation_sys1.csv"
       },
       {
+        "name": "sys2",
+        "data": "formation_sys2.csv"
+      }
+    ],
+    "schedule": [
+      {
+        "line": 0,
+        "role": "training",
+        "explanation": "Une des versions contient des pauses ajoutées autour du nom. Écoutez leur effet sur le rythme et le confort d’écoute."
+      }
+    ]
+  },
+  "formation_campagne_intelligibilite": {
+    "system_all_aligned": true,
+    "protocol_kind": "mos",
+    "systems": [
+      {
+        "name": "sys1",
+        "data": "formation_sys1.csv"
+      },
+      {
+        "name": "sys2",
+        "data": "formation_sys2.csv"
+      }
+    ],
+    "schedule": [
+      {
         "line": 3,
+        "role": "training",
+        "explanation": "Notez la facilité à comprendre les mots. Une phrase peut rester intelligible même si le raccord autour du nom est audible."
+      }
+    ]
+  },
+  "controle_campagne_confort": {
+    "system_all_aligned": true,
+    "systems": [
+      {
+        "name": "sys1",
+        "data": "controle_ab_sys1.csv"
+      },
+      {
+        "name": "sys2",
+        "data": "controle_ab_sys2.csv"
+      }
+    ],
+    "protocol_kind": "ab",
+    "schedule": [
+      {
+        "line": 0,
+        "role": "control",
+        "control": "attention",
+        "expected": "sys1"
+      }
+    ]
+  },
+  "controle_campagne_intelligibilite": {
+    "system_all_aligned": true,
+    "systems": [
+      {
+        "name": "sys1",
+        "data": "controle_mos_sys1.csv"
+      },
+      {
+        "name": "sys2",
+        "data": "controle_mos_sys2.csv"
+      }
+    ],
+    "protocol_kind": "mos",
+    "schedule": [
+      {
+        "line": 0,
+        "role": "control",
+        "control": "attention",
+        "expected": {
+          "MOS_score_sys1": "2",
+          "MOS_score_sys2": "2"
+        }
+      }
+    ]
+  },
+  "formation_campagne_fidelite": {
+    "system_all_aligned": true,
+    "protocol_kind": "ab",
+    "systems": [
+      {
+        "name": "sys1",
+        "data": "formation_sys1.csv"
+      },
+      {
+        "name": "sys2",
+        "data": "formation_sys2.csv"
+      },
+      {
+        "name": "reference",
+        "data": "formation_sys1.csv"
+      }
+    ],
+    "schedule": [
+      {
+        "line": 1,
+        "role": "training",
+        "corpus": "formation",
         "response": "ab",
-        "dimension": "overall",
-        "question": "Quel extrait conserve le mieux le rendu sonore général de la référence ?",
-        "corpus": "experience"
+        "dimension": "fidelity",
+        "question": "Écoutez R, A et B. Dans quelle version le rythme de la phrase reste-t-il le plus proche de la référence ?"
+      }
+    ]
+  },
+  "controle_campagne_fidelite": {
+    "system_all_aligned": true,
+    "protocol_kind": "ab",
+    "systems": [
+      {
+        "name": "sys1",
+        "data": "evaluation_sys1.csv"
+      },
+      {
+        "name": "sys2",
+        "data": "evaluation_sys2.csv"
+      },
+      {
+        "name": "reference",
+        "data": "evaluation_sys1.csv"
+      }
+    ],
+    "schedule": [
+      {
+        "line": 9,
+        "role": "control",
+        "corpus": "controle",
+        "response": "ab",
+        "dimension": "fidelity",
+        "question": "Quel extrait reproduit exactement l’enregistrement de référence ?",
+        "control": "gold"
       }
     ]
   }
