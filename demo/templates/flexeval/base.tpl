@@ -749,6 +749,9 @@
             <a href="http://www-expression.irisa.fr" target="_blank" rel="noopener noreferrer">
                 <img src="{{ get_asset('/img/logo/expression.png', 'flexeval') }}" alt="Équipe Expression" width="155">
             </a>
+            <a href="https://lia.univ-avignon.fr/" target="_blank" rel="noopener noreferrer">
+        		<img src="{{get_asset('/img/logo/lia.png','flexeval')}}" alt="LIA lab" width="155">
+        	</a>
             {% endblock %}
         </div>
         <div class="fe-footer-meta">

@@ -81,6 +81,9 @@
         				<a href="http://www-expression.irisa.fr" target="_blank">
         					<img src="{{get_asset('/img/logo/expression.png','flexeval')}}" class="img-responsive center-block" alt="Expression team">
         				</a>
+        				<a href="https://lia.univ-avignon.fr/" target="_blank">
+        					<img src="{{get_asset('/img/logo/lia.png','flexeval')}}" class="img-responsive center-block" alt="LIA lab">
+        				</a>
             {% endblock %}
 
           </div>
